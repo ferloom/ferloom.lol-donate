@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donate: ferloom</title>
+<meta name="description" content="Support ferloom via Revolut, PayPal or crypto.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/webp" href="/donate/icon.webp">
+<link rel="apple-touch-icon" href="/donate/icon.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&display=swap">
+<script>
+// The language: the one picked here or on the other pages, else the first one the browser asks for that there is a translation of.
+let LANG = (() => {
+  const all = 'bn cs de en es fr hu id it ja ko nl pl pt-BR ro ru sv th tr uk vi zh-CN zh-TW'.split(' ');
+  try { const l = localStorage.getItem('lang'); if (all.includes(l)) return l; } catch {}
+  for (const l of navigator.languages) {
+    const c = /^zh/i.test(l) ? (/tw|hk|mo|hant/i.test(l) ? 'zh-TW' : 'zh-CN') : /^pt/i.test(l) ? 'pt-BR' : l.slice(0, 2).toLowerCase();
+    if (all.includes(c)) return c;
+  }
+  return 'en';
+})();
+document.documentElement.lang = LANG;
+</script>
+<style>
+:root{--bg:#0a0a0a;--text:#fafafa;--dim:#a6a6a6;--ink:#0a0a0a;--green:#6ccb5f;--blue:#4cc2ff;--paper:#f1f1ee;--cut:1em .75em 1.7em 1em;--gut:clamp(18px,4.4vw,64px);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{user-select:none;-webkit-user-select:none;background:var(--bg);color:var(--text);font:400 18px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+img,video,svg{display:block;max-width:100%}img,a{-webkit-user-drag:none}video,img{height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+html{scrollbar-width:none;color-scheme:dark}
+h1,h2,.brand{font-family:Unbounded,"Segoe UI Variable Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.02}
+nav{position:fixed;left:50%;translate:-50% 0;top:16px;z-index:9;width:min(100% - 2*var(--gut),1100px);display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);padding:10px 12px 10px 20px;border-radius:20px 16px 32px 20px;background:linear-gradient(180deg,#ffffff1a,#ffffff05 60%),#0b0b0bb0;-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:inset 0 1px 0 #ffffff52,inset 0 0 0 1px #ffffff1f,inset 0 -10px 18px -12px #ffffff38,0 14px 40px #0007}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:17px;text-decoration:none}.brand svg{width:28px;fill:currentColor}
+nav a:not(.brand){text-decoration:none;color:#c9c9c9;font-size:16px}nav a:not(.brand):hover{color:#fff}
+.lang{padding:11px 14px;border-radius:12px 10px 20px 12px;background:#ffffff1f;font-weight:650;font-size:15px}.lang:hover{background:#ffffff38}
+.flag{display:block;flex:none;width:24px;height:16px;border-radius:4px;background:url(/batteryhub/img/flags.webp) calc(var(--f,3)*-24px) 0/552px 16px;box-shadow:0 0 0 1px #ffffff2e}
+.langs{grid-template-columns:1fr 1fr;gap:2px;position:fixed;inset:84px max(var(--gut),50vw - 550px) auto auto;margin:0;width:min(440px,100vw - 24px);max-height:calc(100dvh - 104px);overflow:auto;scrollbar-width:none;padding:10px;border:1px solid #ffffff1c;border-radius:20px 16px 38px 20px;background:#0f0f0ff2;color:var(--text);box-shadow:0 40px 90px #000c;transition:opacity .2s,translate .3s var(--out),display .3s allow-discrete,overlay .3s allow-discrete;opacity:0;translate:0 -10px}
+.langs:popover-open{display:grid;opacity:1;translate:0 0}@starting-style{.langs:popover-open{opacity:0;translate:0 -10px}}
+.langs button{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:13px 11px 18px 13px;font-size:15px;text-align:left;transition:background .2s}.langs button:hover{background:#ffffff1f}.langs [aria-current]{background:var(--green);color:var(--ink)}
+:root:is(:lang(vi),:lang(cs),:lang(hu),:lang(ro),:lang(sv),:lang(tr),:lang(fr)) :is(h2,.big){line-height:1.12}
+:root:is(:lang(bn),:lang(th),:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2,.big,.junk){letter-spacing:0}:root:is(:lang(bn),:lang(th)) :is(h1,h2,.big){line-height:1.3}:root:is(:lang(ja),:lang(ko),:lang(zh)) h2{line-height:1.2}:root:is(:lang(ja),:lang(ko),:lang(zh)) .big{line-height:1.45}
+:root:is(:lang(ja),:lang(zh)) :is(h2,p){word-break:auto-phrase;line-break:strict}:root:lang(ko){word-break:keep-all}
+body{min-height:100vh;min-height:100svh}
+#metal{position:absolute;inset:0;width:100%;height:100vh;height:100svh;pointer-events:none}.nogl #metal{display:none}
+main{overflow-x:clip;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(30px,5vw,90px);max-width:1500px;min-height:100vh;min-height:100svh;margin:auto;padding:104px var(--gut) 40px}
+main .say,h1,h1 b{position:static}.say{align-self:end;padding-bottom:3vh;cursor:grab}
+h1{font-size:clamp(38px,min(6vw,13vh),118px);font-weight:800;letter-spacing:-.06em;line-height:.98}
+h1 b{display:block;font-weight:inherit;white-space:nowrap}h1 i{display:inline-block;font-style:normal;animation:rise 1s var(--out) both}h1 b+b i{animation-delay:.1s}
+@keyframes rise{from{opacity:0;translate:0 60%;rotate:4deg}}
+.lead{max-width:31em;margin-top:clamp(16px,2.6vh,28px);color:#d2d2d2;font-size:clamp(16px,1.25vw,19px);line-height:1.5}
+.ways{align-self:center;position:relative}
+h2{font-size:20px;letter-spacing:-.02em;line-height:1.3;width:fit-content;margin:0 0 12px 4px}ul+h2{margin-top:clamp(18px,3.4vh,34px)}
+ul{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.row::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,50%),#ffffff73,#fff0 70%);transition:opacity .3s}.row:hover::after{opacity:1}
+ul{perspective:900px}.row{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+h1 i{position:relative}h1 s{display:inline-block;text-decoration:none;white-space:pre;transition:translate .7s var(--out),rotate .7s var(--out)}
+#bits{position:fixed;inset:0;z-index:19;overflow:clip;pointer-events:none}.bit{position:absolute;width:26px;height:26px;margin:-13px;pointer-events:none}
+li{animation:come .8s calc(var(--i)*60ms + .15s) var(--out) both}@keyframes come{from{opacity:0;translate:0 40px}}
+.row{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;min-height:clamp(58px,7.6vh,72px);padding:8px 10px 8px 18px;border-radius:20px 16px 34px 20px;background:#161616;color:var(--text);text-align:left;text-decoration:none;transition:color .25s,border-radius .4s var(--out),translate .4s var(--out)}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:inherit;translate:0 101%;transition:translate .5s var(--out)}
+.row>svg{flex:none;width:26px;fill:var(--c);transition:fill .25s,scale .4s var(--out)}
+.meta{flex:1;min-width:0;line-height:1.35}.meta b{font-weight:650;font-size:17px}.meta small{margin-left:8px;color:var(--dim);font-size:14px;transition:color .25s}
+.meta code{display:block;font:14px/1.4 "Cascadia Mono",Consolas,ui-monospace,monospace;color:#bcbcbc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
+.act{flex:none;padding:.62em 1.15em;border-radius:14px 11px 24px 14px;background:#ffffff1c;font-size:15px;font-weight:650;transition:background .25s,color .25s}
+.row:is(:hover,:focus-visible,.on){color:var(--ink);border-radius:34px 20px 16px 20px;translate:-6px 0}.row:is(:hover,:focus-visible,.on)::before{translate:0 0}
+.row:is(:hover,:focus-visible,.on)>svg{fill:var(--ink);scale:1.12}.row:is(:hover,:focus-visible,.on) :is(small,code){color:var(--ink)}.row:is(:hover,:focus-visible,.on) .act{background:var(--ink);color:#fff}
+#toast{position:fixed;left:50%;bottom:26px;z-index:20;translate:-50% 90px;opacity:0;padding:.8em 1.5em;border-radius:var(--cut);background:var(--c,var(--green));color:var(--ink);font-weight:650;white-space:nowrap;transition:translate .5s var(--out),opacity .3s}#toast.on{translate:-50% 0;opacity:1}
+@media(min-width:900px){#toast{left:calc(min(100%,50% + 750px) - var(--gut) - 250px)}}
+@media(min-width:900px) and (max-height:700px){.ways h2{margin-bottom:6px}ul{gap:6px}.row{min-height:52px}main{padding-top:92px}}
+@media(max-width:899px){main{grid-template-columns:minmax(0,1fr);gap:34px;padding:0 16px 40px}.say{min-height:74vh;min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0}h1{font-size:min(11.4vw,76px)}nav{width:calc(100% - 24px)}nav .x{display:none}.langs{inset:80px 12px auto auto}.langs button{padding:9px 8px;gap:9px;font-size:14px}.row{min-height:66px;padding-left:16px;gap:14px}.meta code{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="metal" aria-hidden="true"></canvas>
+<nav>
+<a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 138 129"><path d="M32.0 0.1L127.5 0.0L130.5 0.4L133.5 1.7L134.7 2.6L135.7 3.5L137.4 6.2L137.9 7.7L138.2 9.7L137.8 12.5L137.0 14.5L135.8 17.0L134.6 19.0L133.4 20.5L130.0 23.9L128.2 25.2L126.2 26.4L124.5 27.3L122.0 28.2L118.0 29.0L82.2 29.0L41.5 29.0L36.5 29.8L32.0 31.4L28.0 33.9L25.7 35.8L24.1 37.5L6.6 61.0L0.9 68.2L0.4 68.8L0.2 68.8L0.0 67.2L0.0 29.7L0.3 26.7L0.8 24.2L1.7 21.2L2.7 18.7L5.2 14.7L8.0 11.2L11.2 8.4L15.2 5.5L19.7 3.1L23.7 1.5L27.7 0.6Z"/><path d="M39.5 44.3L116.0 44.3L117.7 44.7L119.7 45.8L121.0 47.2L121.7 48.7L122.2 51.2L121.7 53.7L119.5 58.2L117.3 61.5L114.5 65.0L112.0 67.1L110.2 68.4L108.2 69.5L105.2 70.8L102.2 71.6L99.5 72.0L48.7 72.1L46.7 72.4L44.7 73.0L43.2 73.7L41.7 74.7L38.8 77.5L37.2 80.2L36.6 82.0L36.3 84.0L36.2 101.0L35.9 104.0L34.8 107.7L33.5 110.7L31.9 113.2L30.5 115.0L27.5 117.9L18.2 125.0L13.7 128.1L11.2 129.1L10.0 129.2L7.5 129.2L4.7 128.2L3.5 127.4L2.3 126.2L1.5 125.0L0.6 123.2L0.0 119.5L0.0 102.2L0.1 100.5L0.0 88.0L0.9 82.2L2.6 77.5L4.3 74.2L7.1 70.2L11.8 65.0L24.0 52.1L27.5 49.2L31.5 46.7L36.2 44.9Z"/></svg>ferloom</a>
+<a class="x" href="/batteryhub/">BatteryHub</a><a href="https://discord.gg/aVp2E7a9tb">Discord</a><a class="x" href="https://github.com/ferloom">GitHub</a>
+<button class="lang" id="lang" type="button" popovertarget="langs" aria-label="Language"><i class="flag"></i></button>
+<div popover id="langs" class="langs"><button type="button" data-lang="en" lang="en"><i class="flag" style="--f:3"></i>English</button><button type="button" data-lang="bn" lang="bn"><i class="flag" style="--f:0"></i>বাংলা</button><button type="button" data-lang="cs" lang="cs"><i class="flag" style="--f:1"></i>Čeština</button><button type="button" data-lang="de" lang="de"><i class="flag" style="--f:2"></i>Deutsch</button><button type="button" data-lang="es" lang="es"><i class="flag" style="--f:4"></i>Español</button><button type="button" data-lang="fr" lang="fr"><i class="flag" style="--f:5"></i>Français</button><button type="button" data-lang="hu" lang="hu"><i class="flag" style="--f:6"></i>Magyar</button><button type="button" data-lang="id" lang="id"><i class="flag" style="--f:7"></i>Bahasa Indonesia</button><button type="button" data-lang="it" lang="it"><i class="flag" style="--f:8"></i>Italiano</button><button type="button" data-lang="ja" lang="ja"><i class="flag" style="--f:9"></i>日本語</button><button type="button" data-lang="ko" lang="ko"><i class="flag" style="--f:10"></i>한국어</button><button type="button" data-lang="nl" lang="nl"><i class="flag" style="--f:11"></i>Nederlands</button><button type="button" data-lang="pl" lang="pl"><i class="flag" style="--f:12"></i>Polski</button><button type="button" data-lang="pt-BR" lang="pt-BR"><i class="flag" style="--f:13"></i>Português (Brasil)</button><button type="button" data-lang="ro" lang="ro"><i class="flag" style="--f:14"></i>Română</button><button type="button" data-lang="ru" lang="ru"><i class="flag" style="--f:15"></i>Русский</button><button type="button" data-lang="sv" lang="sv"><i class="flag" style="--f:16"></i>Svenska</button><button type="button" data-lang="th" lang="th"><i class="flag" style="--f:17"></i>ไทย</button><button type="button" data-lang="tr" lang="tr"><i class="flag" style="--f:18"></i>Türkçe</button><button type="button" data-lang="uk" lang="uk"><i class="flag" style="--f:19"></i>Українська</button><button type="button" data-lang="vi" lang="vi"><i class="flag" style="--f:20"></i>Tiếng Việt</button><button type="button" data-lang="zh-CN" lang="zh-CN"><i class="flag" style="--f:21"></i>简体中文</button><button type="button" data-lang="zh-TW" lang="zh-TW"><i class="flag" style="--f:22"></i>繁體中文</button></div>
+</nav>
+<main>
+<section class="say"><h1></h1><p class="lead" data-t="lead"></p></section>
+<section class="ways">
+<h2 data-t="pay"></h2><ul id="pay"></ul>
+<h2 data-t="crypto"></h2><ul id="crypto"></ul>
+</section>
+</main>
+<div id="bits" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== EDIT HERE =====
+const WAYS = {
+  pay: [
+    {id: 'revolut', name: 'Revolut', url: 'https://revolut.me/p2ps'},
+    {id: 'paypal', name: 'PayPal', url: 'https://paypal.me/xtatrek'},
+  ],
+  crypto: [
+    {id: 'bitcoin', name: 'Bitcoin', tag: 'BTC, Taproot', addr: 'bc1pjv9mjnedc7p5sjdg0z8hpvnkteppht0wtsdwyrkpxvm5ryr9h37qhgqc4e'},
+    {id: 'ethereum', name: 'Ethereum', tag: 'ETH, ERC20', addr: '0xc9647cE28c656eDE4bC7735699dC81D7A1be6923'},
+    {id: 'litecoin', name: 'Litecoin', tag: 'LTC', addr: 'ltc1q6j0se9v78j28au6wpqepv2nyl5fz3m7n2x5l70'},
+    {id: 'solana', name: 'Solana', tag: 'SOL', addr: 'DLPSJQZctP97SaHjQym5qRDgH3CaRDBrWofS8wVwoE7W'},
+  ],
+};
+// Brand icons from Simple Icons (simpleicons.org, CC0)
+const ICONS = {
+  revolut: {c: '#ffffff', d: 'M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z'},
+  paypal: {c: '#009cde', d: 'M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z'},
+  bitcoin: {c: '#f7931a', d: 'M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.930h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z'},
+  ethereum: {c: '#8c8dfc', d: 'M11.944 17.97L4.58 13.62 11.943 24l7.37-10.38-7.372 4.35h.003zM12.056 0L4.69 12.223l7.365 4.354 7.365-4.35L12.056 0z'},
+  litecoin: {c: '#a6a9aa', d: 'M12 0a12 12 0 1012 12A12 12 0 0012 0zm-.2617 3.6777h2.584a.3425.3425 0 01.33.4356l-2.0312 6.918 1.9062-.582-.4082 1.3847-1.9238.5605-1.248 4.213h6.6757a.3425.3425 0 01.3282.4374l-.582 2a.4586.4586 0 01-.4395.3301H6.7324l1.7227-5.8223-1.9063.5801.42-1.3613 1.9101-.58 2.4219-8.1798a.4557.4557 0 01.4375-.334Z'},
+  solana: {c: '#9945ff', d: 'm23.8764 18.0313-3.962 4.1393a.9201.9201 0 0 1-.306.2106.9407.9407 0 0 1-.367.0742H.4599a.4689.4689 0 0 1-.2522-.0733.4513.4513 0 0 1-.1696-.1962.4375.4375 0 0 1-.0314-.2545.4448.4448 0 0 1 .1167-.2298l3.9649-4.1393a.92.92 0 0 1 .3052-.2102.9407.9407 0 0 1 .3658-.0746H23.54a.4692.4692 0 0 1 .2523.0734.4531.4531 0 0 1 .1697.196.438.438 0 0 1 .0313.2547.4442.4442 0 0 1-.1169.2297zm-3.962-8.3355a.9202.9202 0 0 0-.306-.2106.941.941 0 0 0-.367-.0742H.4599a.4687.4687 0 0 0-.2522.0734.4513.4513 0 0 0-.1696.1961.4376.4376 0 0 0-.0314.2546.4448.4448 0 0 0 .1167.2297l3.9649 4.1394a.9204.9204 0 0 0 .3052.2102c.1154.049.24.0744.3658.0746H23.54a.469.469 0 0 0 .2523-.0734.4525.4525 0 0 0 .1697-.1961.4381.4381 0 0 0 .0313-.2546.4441.4441 0 0 0-.1169-.2297zM.46 6.7225h18.7815a.9411.9411 0 0 0 .367-.0742.9202.9202 0 0 0 .306-.2106l3.962-4.1394a.4442.4442 0 0 0 .1169-.2297.4378.4378 0 0 0-.0313-.2546.453.453 0 0 0-.1697-.196.4687.4687 0 0 0-.2523-.0734H4.7596a.9411.9411 0 0 0-.3658.0745.9205.9205 0 0 0-.3052.2102L.1246 5.9687a.4447.4447 0 0 0-.1166.2296.4382.4382 0 0 0 .0313.2546.4514.4514 0 0 0 .1696.1962.4686.4686 0 0 0 .2522.0734z'},
+};
+const KEYS = ['h1a', 'h1b', 'lead', 'pay', 'crypto', 'open', 'copy', 'copied', 'title'], TEXTS = {
+  'en': ["Buy me", "a coffee.", "BatteryHub is free, and nothing is locked behind this page. It pays for servers, time and, let's be honest, coffee.", "Card and PayPal", "Crypto", "Open", "Copy", "Copied. You're a legend.", "Donate"],
+  'pl': ["Postaw mi", "kawę.", "BatteryHub jest za darmo i niczego tu nie odblokujesz. Idzie to na serwery, czas i, nie oszukujmy się, kawę.", "Karta i PayPal", "Krypto", "Otwórz", "Kopiuj", "Skopiowane. Szacun.", "Wsparcie"],
+  'de': ["Spendier mir", "einen Kaffee.", "BatteryHub ist kostenlos, und hinter dieser Seite ist nichts gesperrt. Das Geld geht in Server, Zeit und, seien wir ehrlich, Kaffee.", "Karte und PayPal", "Krypto", "Öffnen", "Kopieren", "Kopiert. Du bist eine Legende.", "Spenden"],
+  'es': ["Invítame a", "un café.", "BatteryHub es gratis y aquí no se desbloquea nada. Esto paga servidores, tiempo y, seamos sinceros, café.", "Tarjeta y PayPal", "Cripto", "Abrir", "Copiar", "Copiado. Eres leyenda.", "Donar"],
+  'fr': ["Offre-moi", "un café.", "BatteryHub est gratuit et rien n'est verrouillé derrière cette page. Ça paie les serveurs, le temps et, soyons honnêtes, le café.", "Carte et PayPal", "Crypto", "Ouvrir", "Copier", "Copié. Quelle légende.", "Faire un don"],
+  'it': ["Offrimi", "un caffè.", "BatteryHub è gratis e qui non si sblocca nulla. Serve per server, tempo e, siamo onesti, caffè.", "Carta e PayPal", "Cripto", "Apri", "Copia", "Copiato. Sei una leggenda.", "Dona"],
+  'nl': ["Trakteer me", "op koffie.", "BatteryHub is gratis en achter deze pagina zit niets op slot. Het gaat naar servers, tijd en, eerlijk is eerlijk, koffie.", "Kaart en PayPal", "Crypto", "Openen", "Kopiëren", "Gekopieerd. Je bent een held.", "Doneren"],
+  'sv': ["Bjud mig", "på kaffe.", "BatteryHub är gratis och inget är låst bakom den här sidan. Det går till servrar, tid och, ärligt talat, kaffe.", "Kort och PayPal", "Krypto", "Öppna", "Kopiera", "Kopierat. Du är en legend.", "Donera"],
+  'pt-BR': ["Me pague", "um café.", "O BatteryHub é grátis e nada fica bloqueado atrás desta página. Isto paga servidores, tempo e, sejamos honestos, café.", "Cartão e PayPal", "Cripto", "Abrir", "Copiar", "Copiado. Você é uma lenda.", "Doar"],
+  'ro': ["Fă-mi cinste", "cu o cafea.", "BatteryHub e gratuit și nimic nu e blocat în spatele acestei pagini. Banii merg pe servere, timp și, să fim sinceri, cafea.", "Card și PayPal", "Cripto", "Deschide", "Copiază", "Copiat. Ești o legendă.", "Donează"],
+  'cs': ["Kup mi", "kávu.", "BatteryHub je zdarma a za touhle stránkou není nic zamčené. Jde to na servery, čas a, buďme upřímní, na kávu.", "Karta a PayPal", "Krypto", "Otevřít", "Kopírovat", "Zkopírováno. Jsi legenda.", "Podpořit"],
+  'hu': ["Hívj meg", "egy kávéra.", "A BatteryHub ingyenes, és ezen az oldalon semmi sincs elzárva. Szerverekre, időre és, valljuk be, kávéra megy.", "Kártya és PayPal", "Kripto", "Megnyitás", "Másolás", "Kimásolva. Legenda vagy.", "Támogatás"],
+  'id': ["Traktir aku", "kopi.", "BatteryHub gratis dan tak ada yang dikunci di balik halaman ini. Uangnya untuk server, waktu, dan, jujur saja, kopi.", "Kartu dan PayPal", "Kripto", "Buka", "Salin", "Tersalin. Kamu legenda.", "Donasi"],
+  'tr': ["Bana bir", "kahve ısmarla.", "BatteryHub ücretsiz ve bu sayfanın arkasında kilitli hiçbir şey yok. Sunuculara, zamana ve dürüst olalım, kahveye gidiyor.", "Kart ve PayPal", "Kripto", "Aç", "Kopyala", "Kopyalandı. Efsanesin.", "Bağış"],
+  'vi': ["Mời mình", "ly cà phê.", "BatteryHub miễn phí và trang này không khóa thứ gì cả. Tiền dành cho máy chủ, thời gian và, thật lòng mà nói, cà phê.", "Thẻ và PayPal", "Tiền mã hóa", "Mở", "Sao chép", "Đã sao chép. Bạn đỉnh lắm.", "Ủng hộ"],
+  'ru': ["Угости меня", "кофе.", "BatteryHub бесплатный, и за этой страницей ничего не заперто. Деньги идут на серверы, время и, будем честны, кофе.", "Карта и PayPal", "Крипта", "Открыть", "Копировать", "Скопировано. Ты легенда.", "Поддержать"],
+  'uk': ["Пригости мене", "кавою.", "BatteryHub безкоштовний, і за цією сторінкою нічого не замкнено. Гроші йдуть на сервери, час і, будьмо чесні, каву.", "Картка і PayPal", "Крипта", "Відкрити", "Копіювати", "Скопійовано. Ти легенда.", "Підтримати"],
+  'ja': ["コーヒーを", "一杯。", "BatteryHubは無料で、このページの先に隠された機能はありません。サーバー代と時間、そして正直に言えばコーヒー代になります。", "カードとPayPal", "暗号資産", "開く", "コピー", "コピーしました。最高です。", "寄付"],
+  'ko': ["커피 한 잔", "사 주세요.", "BatteryHub는 무료이고 이 페이지 뒤에 잠긴 기능은 없습니다. 서버와 시간, 그리고 솔직히 커피에 쓰입니다.", "카드와 PayPal", "암호화폐", "열기", "복사", "복사했어요. 최고예요.", "후원"],
+  'zh-CN': ["请我喝杯", "咖啡。", "BatteryHub 是免费的，这个页面背后没有锁住任何功能。钱会用在服务器、时间，还有，说实话，咖啡上。", "银行卡和 PayPal", "加密货币", "打开", "复制", "已复制。你太棒了。", "捐助"],
+  'zh-TW': ["請我喝杯", "咖啡。", "BatteryHub 是免費的，這個頁面背後沒有鎖住任何功能。錢會用在伺服器、時間，還有，老實說，咖啡上。", "信用卡和 PayPal", "加密貨幣", "開啟", "複製", "已複製。你太棒了。", "贊助"],
+  'th': ["เลี้ยงกาแฟ", "เราสักแก้ว", "BatteryHub ใช้ฟรี และไม่มีอะไรถูกล็อกไว้หลังหน้านี้ เงินจะใช้กับเซิร์ฟเวอร์ เวลา และพูดกันตรงๆ ก็คือกาแฟ", "บัตรและ PayPal", "คริปโต", "เปิด", "คัดลอก", "คัดลอกแล้ว คุณสุดยอดมาก", "สนับสนุน"],
+  'bn': ["আমাকে এক কাপ", "কফি খাওয়ান।", "BatteryHub বিনামূল্যে, আর এই পাতার পেছনে কিছুই আটকানো নেই। টাকা যায় সার্ভার, সময় আর, সত্যি বলতে, কফিতে।", "কার্ড ও PayPal", "ক্রিপ্টো", "খুলুন", "কপি", "কপি হয়েছে। আপনি অসাধারণ।", "অনুদান"],
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEART = 'M12 21.4C5 16.3 1.2 12.6 1.2 8.1 1.200 4.900 3.700 2.500 6.700 2.500c2.200 0 4.200 1.200 5.300 3.200 1.100-2 3.100-3.200 5.300-3.200 3 0 5.500 2.400 5.500 5.600 0 4.500-3.800 8.200-10.800 13.300z';
+let T;
+
+// ---- the ways to pay ----
+let i = 0, timer = 0;
+for (const [list, ways] of Object.entries(WAYS)) for (const w of ways) {
+  const li = document.createElement('li'), ic = ICONS[w.id], row = document.createElement(w.url ? 'a' : 'button');
+  li.style.cssText = `--i:${i++};--c:${ic.c}`; row.className = 'row';
+  row.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.d}"/></svg><span class="meta"><b>${w.name}</b>${w.tag ? `<small>${w.tag}</small>` : ''}<code>${w.url ? w.url.slice(8) : w.addr.slice(0, 14) + '…' + w.addr.slice(-10)}</code></span><span class="act" data-t="${w.url ? 'open' : 'copy'}"></span>`;
+  if (w.url) { row.href = w.url; row.target = '_blank'; row.rel = 'noopener'; }
+  else { row.type = 'button'; row.title = w.addr; row.onclick = () => copy(w.addr, ic.c, row); }
+  for (const e of ['pointerenter', 'focus']) row.addEventListener(e, () => melt(w.id));
+  for (const e of ['pointerleave', 'blur']) row.addEventListener(e, () => melt('mug'));
+  if (!calm) {
+    row.addEventListener('pointermove', e => { const b = row.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height; for (const [k, v] of [['--x', x * 100 + '%'], ['--y', y * 100 + '%'], ['--ry', (x - .5) * 7 + 'deg'], ['--rx', (.5 - y) * 14 + 'deg']]) row.style.setProperty(k, v); });
+    row.addEventListener('pointerleave', () => { row.style.setProperty('--rx', '0deg'); row.style.setProperty('--ry', '0deg'); });
+    row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') decode(row.querySelector('code')); });
+  }
+  li.append(row); $('#' + list).append(li);
+}
+function decode(el) { // the address falls into place letter by letter; it always ends as the real one
+  const text = el.dataset.real ??= el.textContent, from = performance.now(), abc = 'abcdefghjkmnpqrstuvwxyz0123456789'; cancelAnimationFrame(el.raf);
+  (function f(now) { const k = Math.max(0, now - from) / 420 * text.length; el.textContent = k >= text.length ? text : [...text].map((c, i) => i < k || !/\w/.test(c) ? c : abc[Math.random() * abc.length | 0]).join(''); if (k < text.length) el.raf = requestAnimationFrame(f); })(from);
+}
+function burst(row, color) { // the coin's logo and a few hearts fly out of the button
+  if (calm) return;
+  const b = row.querySelector('.act').getBoundingClientRect(), icon = row.querySelector('svg').innerHTML;
+  for (let k = 0; k < 18; k++) {
+    const e = document.createElement('div'), a = -Math.PI * Math.random(), far = 90 + Math.random() * 190, turn = (Math.random() - .5) * 700; e.className = 'bit'; e.style.cssText = `left:${b.left + b.width / 2}px;top:${b.top + b.height / 2}px`;
+    e.innerHTML = `<svg viewBox="0 0 24 24" fill="${k % 3 ? color : '#ff4d5e'}">${k % 3 ? icon : `<path d="${HEART}"/>`}</svg>`; $('#bits').append(e);
+    const x = Math.cos(a) * far - 60, y = Math.sin(a) * far, size = .5 + Math.random();
+    e.animate([{transform: 'scale(0)'}, {transform: `translate(${x}px,${y}px) rotate(${turn / 2}deg) scale(${size})`, opacity: 1, offset: .35, easing: 'cubic-bezier(.4,0,.9,.6)'}, {transform: `translate(${x * 1.25}px,${y + 420}px) rotate(${turn}deg) scale(${size})`, opacity: 0}], {duration: 1500 + Math.random() * 600, easing: 'cubic-bezier(.1,.7,.3,1)'}).onfinish = () => e.remove();
+  }
+}
+async function copy(text, color, row) {
+  let done = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = Object.assign(document.createElement('textarea'), {value: text}); t.style.cssText = 'position:fixed;user-select:text;-webkit-user-select:text'; document.body.append(t); t.select(); done = document.execCommand('copy'); t.remove(); }
+  if (!done) return prompt('', text); // the browser refuses: at least it can be copied by hand
+  burst(row, color); $('#toast').textContent = T.copied; $('#toast').style.setProperty('--c', color); $('#toast').classList.add('on'); melt('heart');
+  clearTimeout(timer); timer = setTimeout(() => { $('#toast').classList.remove('on'); melt('mug'); }, 2400);
+}
+
+// ---- the metal: the same as on the main page; here a mug melts into the logo of whatever the cursor is on ----
+let melt = () => {}, poke = () => {};
+const FRAG = `#version 300 es
+precision highp float;
+uniform vec2 mid, light, rot, tap; uniform float unit, t, hit, glow, born; uniform vec4 one, two, tint; uniform sampler2D field, field2; out vec4 o;
+const vec3 G = vec3(.25, .95, .2), B = vec3(.06, .5, 1.);
+float R, H, soft;
+mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float map(vec3 p) {
+  float d = dot(texture(field, p.xy / 3. + .5), one) + dot(texture(field2, p.xy / 3. + .5), two), r = length(p.xy - tap);
+  d += (.017 + soft * .1) * sin(p.x * 5. + t * 1.1) * sin(p.y * 6. - t * .9) + .05 * sin(r * 16. - hit * 13.) * exp(-hit * 2.4 - r * 1.1);
+  float f = length(vec2(max(d + R, 0.), p.z * R / H)) - R;
+  if (born > .002) f = mix(f, length(p) - .55 - .05 * sin(p.x * 7. + t * 6.) * sin(p.y * 6. + t * 5.), born);
+  return f;
+}
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+vec3 room(vec3 d) { // what the metal sees: slow waves of light and dark, two soft boxes, a green lamp, a blue one and the cursor
+  float v = .5 + .5 * sin(d.y * 6.2 + 1.9 * sin(d.x * 2.1 + t * .23) + 1.3 * sin(d.z * 2.4 - t * .17) + .6);
+  vec3 c = mix(vec3(.012, .014, .018), vec3(.98, 1.02, 1.08), smoothstep(.34, .98, v) * (.62 + .38 * d.y));
+  c += .9 * smoothstep(.55, .8, d.y) * smoothstep(1., .86, d.y);
+  float m = .3 + 1.15 * smoothstep(.0, 1., v); c *= 1.25;
+  c = mix(c, G * 1.35 * m + c * .16, .95 * smoothstep(.66, .97, dot(d, normalize(vec3(-.9, -.42, .1)))));
+  c = mix(c, B * 1.7 * m + c * .16, .95 * smoothstep(.64, .97, dot(d, normalize(vec3(.92, -.3, .05)))));
+  return c + 1.5 * pow(max(dot(d, normalize(vec3(light * 1.3, .8))), 0.), 50.);
+}
+void main() {
+  vec2 p = (gl_FragCoord.xy - mid) / unit;
+  float w = .5 + .5 * sin(t * .3); vec2 l1 = p - vec2(-1.5 - .3 * w, -.7), l2 = p - vec2(1.3, .1 + .3 * w);
+  R = .13 + .22 * one.x + .13 * two.w; H = .22 + .13 * one.x + .12 * two.w;
+  soft = 1. - max(max(max(one.x, one.y), max(one.z, one.w)), max(max(two.x, two.y), max(two.z, two.w)));
+  vec3 air = mix(G, tint.rgb, tint.a) * (.085 + .12 * tint.a) * exp(-.75 * dot(l1, l1)) + mix(B, tint.rgb, tint.a * .7) * .13 * exp(-.7 * dot(l2, l2)), col = vec3(0);
+  for (float i = 0.; i < 3.; i++) { float y = p.y - .75 + i * .3 - .34 * sin(p.x * (.9 + i * .25) + t * (.13 + i * .04) + i * 2.) - .12 * sin(p.x * 2.3 - t * .21 + i); // northern lights
+    air += mix(G, B, .5 + .5 * sin(p.x * .8 + i * 1.7 + t * .1)) * (y > 0. ? exp(-y * 2.6) : exp(y * 22.)) * (.045 + .03 * sin(p.x * 9. + 3. * sin(p.x * 2.1 + t * .3) + t * .4 + i)); }
+  float a = 0.;
+  if (dot(p, p) < 2.1) {
+    vec3 ro = vec3(0, 0, 5), rd = normalize(vec3(p, 0) - ro); float b = dot(ro, rd);
+    ro.yz *= turn(rot.y); rd.yz *= turn(rot.y); ro.xz *= turn(rot.x); rd.xz *= turn(rot.x);
+    float s = -b - 1.5, end = -b + 1.5, d = 1., near = 1., at = s;
+    for (int i = 0; i < 80; i++) { d = map(ro + rd * s); if (d < near) { near = d; at = s; } if (d < .0015 || s > end) break; s += d * .74; }
+    a = 1. - smoothstep(.0015, .0015 + 1.2 / unit, near);
+    if (a > 0.) {
+      vec3 h = ro + rd * at; vec2 e = vec2(.011, 0);
+      vec3 n = normalize(vec3(map(h + e.xyy) - map(h - e.xyy), map(h + e.yxy) - map(h - e.yxy), map(h + e.yyx) - map(h - e.yyx)));
+      vec3 m = reflect(rd, n); float f = pow(1. - max(dot(-rd, n), 0.), 4.);
+      m.xz *= turn(-rot.x); m.yz *= turn(-rot.y);
+      vec3 c = room(m) * mix(vec3(.86, .89, .93), vec3(1), f);
+      float lum = dot(c, vec3(.33)); // brushed with the colour of the brand
+      c = mix(c, lum * (tint.rgb * 1.7 + .12) + tint.rgb * .05, tint.a);
+      c = c * (1. + c * .12) / (1. + c * .55); col = c * glow;
+    }
+  }
+  float grain = hash(gl_FragCoord.xy + fract(t) * 61.); // alpha 0 with a colour adds light to whatever lies behind the canvas
+  o = vec4(pow(max(col, 0.), vec3(.82)) * a + (pow(max(air, 0.) * glow, vec3(.9)) + grain * .016) * (1. - a), a);
+}`;
+const N = 256, M = N * 2;
+const box = (x, y, w, h, r) => { const a = Math.abs(x) - w + r, b = Math.abs(y) - h + r; return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r; };
+function sdf(shape) { // signed distance on a grid of N x N, in units of half the logo's width
+  let s = new Float32Array(N * N); const g = [1, 4, 6, 4, 1];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) s[y * N + x] = shape(((x + .5) / N - .5) * 3, ((y + .5) / N - .5) * 3);
+  for (let pass = 0; pass < 6; pass++) { const o = new Float32Array(N * N), dx = pass % 2 ? N : 1; for (let i = 0; i < N * N; i++) { let v = 0; for (let k = -2; k < 3; k++) v += g[k + 2] * s[clamp(i + k * dx, 0, N * N - 1)]; o[i] = v / 16; } s = o; } // softened, so that corners look poured
+  return s;
+}
+function far(paint) { // Felzenszwalb's exact distance transform of whatever is painted, inside and outside, on a grid twice as fine
+  const c = Object.assign(document.createElement('canvas'), {width: M, height: M}).getContext('2d', {willReadFrequently: true}); paint(c);
+  const px = c.getImageData(0, 0, M, M).data, pass = (f, at, step) => {
+    const v = [0], z = [-1e9], q = new Float32Array(M); for (let i = 0; i < M; i++) q[i] = f[at + i * step];
+    for (let i = 1; i < M; i++) { let s; while ((s = (q[i] + i * i - q[v.at(-1)] - v.at(-1) ** 2) / (2 * i - 2 * v.at(-1))) <= z.at(-1)) { v.pop(); z.pop(); } v.push(i); z.push(s); }
+    for (let i = 0, k = 0; i < M; i++) { while (k + 1 < v.length && z[k + 1] < i) k++; f[at + i * step] = (i - v[k]) ** 2 + q[v[k]]; }
+  }, reach = inside => { const f = new Float32Array(M * M).map((_, i) => px[i * 4 + 3] > 127 === inside ? 0 : 1e6); for (let i = 0; i < M; i++) pass(f, i, M); for (let i = 0; i < M; i++) pass(f, i * M, 1); return f; };
+  const out = reach(true), inn = reach(false);
+  return sdf((x, y) => { const i = Math.round((.5 - y / 3) * M - .5) * M + Math.round((x / 3 + .5) * M - .5); return (Math.sqrt(out[i]) - Math.sqrt(inn[i])) * 3 / M; });
+}
+const drawn = path => far(c => { c.translate(M * .19, M * .19); c.scale(M * .62 / 24, M * .62 / 24); c.fill(new Path2D(path)); });
+const mug = (x, y) => Math.min(box(x + .2, y + .3, .62, .56, .22), Math.max(box(x - .5, y + .24, .36, .34, .26), -box(x - .5, y + .24, .19, .17, .13)),
+  ...[-.46, -.2, .06].map((a, k) => { const b = clamp(y, .5, .84 + .1 * (k % 2)); return Math.hypot(x - a - .06 * Math.sin(b * 11 + k), y - b) - .055; }));
+(() => {
+  const cv = $('#metal'), gl = cv.getContext('webgl2', {antialias: false, powerPreference: 'low-power'}), no = () => root.classList.add('nogl');
+  if (!gl) return no();
+  const pr = gl.createProgram();
+  for (const [k, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(pr, h); }
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getShaderInfoLog(gl.getAttachedShaders(pr)[1])); return no(); }
+  gl.useProgram(pr); const u = Object.fromEntries('mid light rot tap unit t hit glow born one two tint field field2'.split(' ').map(n => [n, gl.getUniformLocation(pr, n)]));
+  const names = ['mug', 'revolut', 'paypal', 'bitcoin', 'ethereum', 'litecoin', 'solana', 'heart'], layers = [sdf(mug)], ready = [true];
+  const pour = f => { const all = new Float32Array(N * N * 4); for (let c = 0; c < 4; c++) (layers[f * 4 + c] || layers[0]).forEach((v, i) => all[i * 4 + c] = v); gl.activeTexture(gl.TEXTURE0 + f); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, N, N, 0, gl.RGBA, gl.FLOAT, all); };
+  for (const f of [0, 1]) { gl.activeTexture(gl.TEXTURE0 + f); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); pour(f); }
+  gl.uniform1i(u.field, 0); gl.uniform1i(u.field2, 1);
+  // the logos are prepared one by one after the page is up, so that nothing stutters
+  const cook = k => { if (k > 7) return; layers[k] = drawn(k === 7 ? HEART : ICONS[names[k]].d); pour(k >> 2); ready[k] = true; setTimeout(cook, 120, k + 1); };
+  setTimeout(cook, 1600, 1);
+
+  const weights = [1, 0, 0, 0, 0, 0, 0, 0], tint = [1, 1, 1, 0]; let want = 0, sharp = Math.min(devicePixelRatio * 1.4, 1.75), W, H, cx, cy, unit, mx = 0, my = 0, lx = 0, ly = 0, spin = 0, vel = 0, down = null, hit = 9, tap = [0, 0], time = 0, last = 0, raf = 0, slow = 0, n = 0;
+  const color = k => k === 0 ? [1, 1, 1, 0] : k === 7 ? [1, .16, .22, .9] : [...ICONS[names[k]].c.match(/\w\w/g).map(h => (parseInt(h, 16) / 255) ** 1.6), names[k] === 'revolut' ? 0 : .85];
+  melt = name => { const k = names.indexOf(name); if (k === want) return; want = k; hit = 0; tap = [0, 0]; vel += k ? 3 : -3; wake(); };
+  poke = (x, y) => { hit = 0; tap = [clamp((x - cx) / unit, -1.2, 1.2), clamp((cy - y) / unit, -1.2, 1.2)]; wake(); };
+  const measure = () => {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * sharp; cv.height = H * sharp; gl.viewport(0, 0, cv.width, cv.height);
+    const room = $('.say').getBoundingClientRect(), wide = W >= 900;
+    cx = wide ? room.left + room.width * .5 : W * .5; cy = H * (wide ? .36 : .33); unit = wide ? Math.min(room.width * .33, H * .25) : Math.min(W * .32, H * .17);
+  };
+  function draw(now) {
+    const dt = Math.min(now - (last || now), 50) / 1000; last = now; time += dt; hit += dt;
+    const aim = ready[want] ? want : 0, e = calm ? 1 : 1 - Math.exp(-dt * 7), c = color(aim); let sum = 0;
+    for (let k = 0; k < 8; k++) sum += weights[k] += ((k === aim) - weights[k]) * e;
+    for (let k = 0; k < 4; k++) tint[k] += (c[k] - tint[k]) * e;
+    if (!down) { vel += (Math.round(spin / 6.2832) * 6.2832 - spin) * 9 * dt; vel *= Math.exp(-1.9 * dt); spin += vel * dt; }
+    lx += (mx - lx) * Math.min(1, dt * 5); ly += (my - ly) * Math.min(1, dt * 5);
+    const born = calm ? 0 : Math.exp(-time * time * 2.2), w = weights.map(v => v / sum);
+    gl.uniform2f(u.mid, cx * sharp, cv.height - cy * sharp); gl.uniform1f(u.unit, unit * sharp); gl.uniform4fv(u.one, w.slice(0, 4)); gl.uniform4fv(u.two, w.slice(4)); gl.uniform4fv(u.tint, tint);
+    gl.uniform2f(u.light, lx, ly); gl.uniform1f(u.t, time); gl.uniform1f(u.hit, hit); gl.uniform2f(u.tap, ...tap); gl.uniform1f(u.glow, 1 - born * .7); gl.uniform1f(u.born, born);
+    gl.uniform2f(u.rot, -.3 + Math.sin(time * .55) * .2 + lx * .4 + spin - born * 3, .16 + Math.cos(time * .4) * .07 - ly * .3);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (time > 1.5 && dt < .05) { slow += dt; if (++n === 40) { if (slow / n > .022 && sharp > .5) { sharp *= .75; measure(); } n = slow = 0; } } // a weak graphics card gets fewer pixels
+    raf = !calm && scrollY < H ? requestAnimationFrame(draw) : 0;
+  }
+  const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } };
+  measure(); wake(); new ResizeObserver(() => { measure(); wake(); }).observe(cv); addEventListener('scroll', wake, {passive: true});
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2;
+    if (down) { const d = (e.clientX - down.x) / unit * 1.1; down.x = e.clientX; spin += d; vel = vel * .6 + d * 60 * .4; wake(); }
+  });
+  addEventListener('pointerdown', e => { if (e.button || e.target.closest('a,button,nav,.ways')) return; down = {x: e.clientX}; vel = 0; poke(e.clientX, e.clientY + scrollY); });
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { down = null; vel = clamp(vel, -14, 14); });
+  cv.addEventListener('webglcontextlost', no);
+})();
+
+// ---- language ----
+function lang() {
+  T = Object.fromEntries(KEYS.map((k, i) => [k, TEXTS[LANG][i]])); root.lang = LANG; document.title = T.title + ': ferloom';
+  $('h1').innerHTML = [T.h1a, T.h1b].map(s => `<b><i>${/^(bn|th)/.test(LANG) ? s : [...s].map(c => `<s>${c}</s>`).join('')}</i></b>`).join(''); $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
+  $$('.langs button').forEach(b => { const on = b.dataset.lang === LANG; on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); if (on) $('#lang .flag').style.cssText = b.firstChild.style.cssText; });
+  fit();
+}
+function fit() { // the headline never wraps, so a long one gets smaller
+  const h = $('h1'); h.style.fontSize = ''; const wide = Math.max(...$$('h1 i').map(i => i.offsetWidth)), room = h.clientWidth;
+  if (wide > room) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * room / wide * .99 + 'px';
+}
+$$('.langs button').forEach(b => b.onclick = () => { $('#langs').hidePopover(); LANG = b.dataset.lang; try { localStorage.setItem('lang', LANG); } catch {} lang(); });
+// the letters get out of the cursor's way
+if (!calm) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const all = $$('h1 s'), at = all.map(s => { const b = s.parentElement.getBoundingClientRect(); return [b.left + s.offsetLeft + s.offsetWidth / 2, b.top + s.offsetTop + s.offsetHeight / 2]; }); // read all, then write all
+  all.forEach((s, i) => { const x = at[i][0] - e.clientX, y = at[i][1] - e.clientY, d = Math.hypot(x, y) || 1, f = Math.max(0, 1 - d / 170) ** 2 * 46; s.style.translate = f ? `${x / d * f}px ${y / d * f}px` : ''; s.style.rotate = f ? x / d * f * .5 + 'deg' : ''; }); }, {passive: true});
+root.addEventListener('pointerleave', () => $$('h1 s').forEach(s => s.style.translate = s.style.rotate = ''));
+addEventListener('resize', fit); document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit);
+lang();
+</script>
+</body>
+</html>
