@@ -74,6 +74,18 @@ li{animation:come .8s calc(var(--i)*60ms + .15s) var(--out) both}@keyframes come
 @media(min-width:900px) and (max-height:700px){.ways h2{margin-bottom:6px}ul{gap:6px}.row{min-height:52px}main{padding-top:92px}}
 @media(max-width:899px){main{grid-template-columns:minmax(0,1fr);gap:34px;padding:0 16px 40px}.say{min-height:74vh;min-height:74svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0}h1{font-size:min(11.4vw,76px)}nav{width:calc(100% - 24px)}nav .x{display:none}.langs{inset:80px 12px auto auto}.langs button{padding:9px 8px;gap:9px;font-size:14px}.row{min-height:66px;padding-left:16px;gap:14px}.meta code{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* The scrollbar is a battery: full at the top, flat at the bottom. */
+html::-webkit-scrollbar{display:none}
+#cell{position:fixed;z-index:9;right:14px;top:50%;translate:0 -50%;width:22px;height:132px;padding:3px;border-radius:8px;background:#0a0a0ad9;box-shadow:0 0 0 2px #fafafa,0 6px 24px #0005;cursor:grab;touch-action:none;transition:scale .3s var(--out)}
+#cell::before{content:"";position:absolute;left:6px;right:6px;top:-8px;height:4px;border-radius:3px 3px 0 0;background:#fafafa}
+#cell:hover,#cell:active{scale:1.18}#cell:active{cursor:grabbing}
+#cell i{display:block;height:100%;border-radius:4px;background:var(--green);transform-origin:bottom;transform:scaleY(calc(1 - var(--p,0)*.94));transition:background .3s}
+#cell[data-l=mid] i{background:#f5cf4b}#cell[data-l=low] i{background:#ff5c5c}
+#cell b{position:absolute;right:34px;top:50%;translate:6px -50%;padding:.3em .7em;border-radius:12px 10px 20px 12px;background:#0a0a0a;color:#fafafa;font:650 14px/1.3 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transition:.25s var(--out);pointer-events:none}
+#cell:hover b,#cell:active b,#cell[data-l=low] b{opacity:1;translate:0 -50%}
+@media(pointer:coarse){#cell{display:none}}
+#juice{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:8}#juice text{font:800 min(26vw,40vh)/1 Unbounded,"Segoe UI",sans-serif;letter-spacing:-.06em;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+@media(max-width:820px){#cell,#cell:hover,#cell:active{scale:.6;transform-origin:100% 50%;right:2px}}
 </style>
 </head>
 <body>
@@ -92,6 +104,8 @@ li{animation:come .8s calc(var(--i)*60ms + .15s) var(--out) both}@keyframes come
 </section>
 </main>
 <div id="bits" aria-hidden="true"></div>
+<svg id="juice" aria-hidden="true" hidden><path/><text x="50%" y="50%"/></svg>
+<div id="cell" aria-hidden="true"><i></i><b></b></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -117,30 +131,30 @@ const ICONS = {
   litecoin: {c: '#a6a9aa', d: 'M12 0a12 12 0 1012 12A12 12 0 0012 0zm-.2617 3.6777h2.584a.3425.3425 0 01.33.4356l-2.0312 6.918 1.9062-.582-.4082 1.3847-1.9238.5605-1.248 4.213h6.6757a.3425.3425 0 01.3282.4374l-.582 2a.4586.4586 0 01-.4395.3301H6.7324l1.7227-5.8223-1.9063.5801.42-1.3613 1.9101-.58 2.4219-8.1798a.4557.4557 0 01.4375-.334Z'},
   solana: {c: '#9945ff', d: 'm23.8764 18.0313-3.962 4.1393a.9201.9201 0 0 1-.306.2106.9407.9407 0 0 1-.367.0742H.4599a.4689.4689 0 0 1-.2522-.0733.4513.4513 0 0 1-.1696-.1962.4375.4375 0 0 1-.0314-.2545.4448.4448 0 0 1 .1167-.2298l3.9649-4.1393a.92.92 0 0 1 .3052-.2102.9407.9407 0 0 1 .3658-.0746H23.54a.4692.4692 0 0 1 .2523.0734.4531.4531 0 0 1 .1697.196.438.438 0 0 1 .0313.2547.4442.4442 0 0 1-.1169.2297zm-3.962-8.3355a.9202.9202 0 0 0-.306-.2106.941.941 0 0 0-.367-.0742H.4599a.4687.4687 0 0 0-.2522.0734.4513.4513 0 0 0-.1696.1961.4376.4376 0 0 0-.0314.2546.4448.4448 0 0 0 .1167.2297l3.9649 4.1394a.9204.9204 0 0 0 .3052.2102c.1154.049.24.0744.3658.0746H23.54a.469.469 0 0 0 .2523-.0734.4525.4525 0 0 0 .1697-.1961.4381.4381 0 0 0 .0313-.2546.4441.4441 0 0 0-.1169-.2297zM.46 6.7225h18.7815a.9411.9411 0 0 0 .367-.0742.9202.9202 0 0 0 .306-.2106l3.962-4.1394a.4442.4442 0 0 0 .1169-.2297.4378.4378 0 0 0-.0313-.2546.453.453 0 0 0-.1697-.196.4687.4687 0 0 0-.2523-.0734H4.7596a.9411.9411 0 0 0-.3658.0745.9205.9205 0 0 0-.3052.2102L.1246 5.9687a.4447.4447 0 0 0-.1166.2296.4382.4382 0 0 0 .0313.2546.4514.4514 0 0 0 .1696.1962.4686.4686 0 0 0 .2522.0734z'},
 };
-const KEYS = ['h1a', 'h1b', 'lead', 'pay', 'crypto', 'open', 'copy', 'copied', 'title'], TEXTS = {
-  'en': ["Buy me", "a coffee.", "BatteryHub is free, and nothing is locked behind this page. It pays for servers, time and, let's be honest, coffee.", "Card and PayPal", "Crypto", "Open", "Copy", "Copied. You're a legend.", "Donate"],
-  'pl': ["Postaw mi", "kawę.", "BatteryHub jest za darmo i niczego tu nie odblokujesz. Idzie to na serwery, czas i, nie oszukujmy się, kawę.", "Karta i PayPal", "Krypto", "Otwórz", "Kopiuj", "Skopiowane. Szacun.", "Wsparcie"],
-  'de': ["Spendier mir", "einen Kaffee.", "BatteryHub ist kostenlos, und hinter dieser Seite ist nichts gesperrt. Das Geld geht in Server, Zeit und, seien wir ehrlich, Kaffee.", "Karte und PayPal", "Krypto", "Öffnen", "Kopieren", "Kopiert. Du bist eine Legende.", "Spenden"],
-  'es': ["Invítame a", "un café.", "BatteryHub es gratis y aquí no se desbloquea nada. Esto paga servidores, tiempo y, seamos sinceros, café.", "Tarjeta y PayPal", "Cripto", "Abrir", "Copiar", "Copiado. Eres leyenda.", "Donar"],
-  'fr': ["Offre-moi", "un café.", "BatteryHub est gratuit et rien n'est verrouillé derrière cette page. Ça paie les serveurs, le temps et, soyons honnêtes, le café.", "Carte et PayPal", "Crypto", "Ouvrir", "Copier", "Copié. Quelle légende.", "Faire un don"],
-  'it': ["Offrimi", "un caffè.", "BatteryHub è gratis e qui non si sblocca nulla. Serve per server, tempo e, siamo onesti, caffè.", "Carta e PayPal", "Cripto", "Apri", "Copia", "Copiato. Sei una leggenda.", "Dona"],
-  'nl': ["Trakteer me", "op koffie.", "BatteryHub is gratis en achter deze pagina zit niets op slot. Het gaat naar servers, tijd en, eerlijk is eerlijk, koffie.", "Kaart en PayPal", "Crypto", "Openen", "Kopiëren", "Gekopieerd. Je bent een held.", "Doneren"],
-  'sv': ["Bjud mig", "på kaffe.", "BatteryHub är gratis och inget är låst bakom den här sidan. Det går till servrar, tid och, ärligt talat, kaffe.", "Kort och PayPal", "Krypto", "Öppna", "Kopiera", "Kopierat. Du är en legend.", "Donera"],
-  'pt-BR': ["Me pague", "um café.", "O BatteryHub é grátis e nada fica bloqueado atrás desta página. Isto paga servidores, tempo e, sejamos honestos, café.", "Cartão e PayPal", "Cripto", "Abrir", "Copiar", "Copiado. Você é uma lenda.", "Doar"],
-  'ro': ["Fă-mi cinste", "cu o cafea.", "BatteryHub e gratuit și nimic nu e blocat în spatele acestei pagini. Banii merg pe servere, timp și, să fim sinceri, cafea.", "Card și PayPal", "Cripto", "Deschide", "Copiază", "Copiat. Ești o legendă.", "Donează"],
-  'cs': ["Kup mi", "kávu.", "BatteryHub je zdarma a za touhle stránkou není nic zamčené. Jde to na servery, čas a, buďme upřímní, na kávu.", "Karta a PayPal", "Krypto", "Otevřít", "Kopírovat", "Zkopírováno. Jsi legenda.", "Podpořit"],
-  'hu': ["Hívj meg", "egy kávéra.", "A BatteryHub ingyenes, és ezen az oldalon semmi sincs elzárva. Szerverekre, időre és, valljuk be, kávéra megy.", "Kártya és PayPal", "Kripto", "Megnyitás", "Másolás", "Kimásolva. Legenda vagy.", "Támogatás"],
-  'id': ["Traktir aku", "kopi.", "BatteryHub gratis dan tak ada yang dikunci di balik halaman ini. Uangnya untuk server, waktu, dan, jujur saja, kopi.", "Kartu dan PayPal", "Kripto", "Buka", "Salin", "Tersalin. Kamu legenda.", "Donasi"],
-  'tr': ["Bana bir", "kahve ısmarla.", "BatteryHub ücretsiz ve bu sayfanın arkasında kilitli hiçbir şey yok. Sunuculara, zamana ve dürüst olalım, kahveye gidiyor.", "Kart ve PayPal", "Kripto", "Aç", "Kopyala", "Kopyalandı. Efsanesin.", "Bağış"],
-  'vi': ["Mời mình", "ly cà phê.", "BatteryHub miễn phí và trang này không khóa thứ gì cả. Tiền dành cho máy chủ, thời gian và, thật lòng mà nói, cà phê.", "Thẻ và PayPal", "Tiền mã hóa", "Mở", "Sao chép", "Đã sao chép. Bạn đỉnh lắm.", "Ủng hộ"],
-  'ru': ["Угости меня", "кофе.", "BatteryHub бесплатный, и за этой страницей ничего не заперто. Деньги идут на серверы, время и, будем честны, кофе.", "Карта и PayPal", "Крипта", "Открыть", "Копировать", "Скопировано. Ты легенда.", "Поддержать"],
-  'uk': ["Пригости мене", "кавою.", "BatteryHub безкоштовний, і за цією сторінкою нічого не замкнено. Гроші йдуть на сервери, час і, будьмо чесні, каву.", "Картка і PayPal", "Крипта", "Відкрити", "Копіювати", "Скопійовано. Ти легенда.", "Підтримати"],
-  'ja': ["コーヒーを", "一杯。", "BatteryHubは無料で、このページの先に隠された機能はありません。サーバー代と時間、そして正直に言えばコーヒー代になります。", "カードとPayPal", "暗号資産", "開く", "コピー", "コピーしました。最高です。", "寄付"],
-  'ko': ["커피 한 잔", "사 주세요.", "BatteryHub는 무료이고 이 페이지 뒤에 잠긴 기능은 없습니다. 서버와 시간, 그리고 솔직히 커피에 쓰입니다.", "카드와 PayPal", "암호화폐", "열기", "복사", "복사했어요. 최고예요.", "후원"],
-  'zh-CN': ["请我喝杯", "咖啡。", "BatteryHub 是免费的，这个页面背后没有锁住任何功能。钱会用在服务器、时间，还有，说实话，咖啡上。", "银行卡和 PayPal", "加密货币", "打开", "复制", "已复制。你太棒了。", "捐助"],
-  'zh-TW': ["請我喝杯", "咖啡。", "BatteryHub 是免費的，這個頁面背後沒有鎖住任何功能。錢會用在伺服器、時間，還有，老實說，咖啡上。", "信用卡和 PayPal", "加密貨幣", "開啟", "複製", "已複製。你太棒了。", "贊助"],
-  'th': ["เลี้ยงกาแฟ", "เราสักแก้ว", "BatteryHub ใช้ฟรี และไม่มีอะไรถูกล็อกไว้หลังหน้านี้ เงินจะใช้กับเซิร์ฟเวอร์ เวลา และพูดกันตรงๆ ก็คือกาแฟ", "บัตรและ PayPal", "คริปโต", "เปิด", "คัดลอก", "คัดลอกแล้ว คุณสุดยอดมาก", "สนับสนุน"],
-  'bn': ["আমাকে এক কাপ", "কফি খাওয়ান।", "BatteryHub বিনামূল্যে, আর এই পাতার পেছনে কিছুই আটকানো নেই। টাকা যায় সার্ভার, সময় আর, সত্যি বলতে, কফিতে।", "কার্ড ও PayPal", "ক্রিপ্টো", "খুলুন", "কপি", "কপি হয়েছে। আপনি অসাধারণ।", "অনুদান"],
+const KEYS = ['h1a', 'h1b', 'lead', 'pay', 'crypto', 'open', 'copy', 'copied', 'title', 'recharge'], TEXTS = {
+  'en': ["Buy me", "a coffee.", "BatteryHub is free, and nothing is locked behind this page. It pays for servers, time and, let's be honest, coffee.", "Card and PayPal", "Crypto", "Open", "Copy", "Copied. You're a legend.", "Donate", "0%. Click to recharge."],
+  'pl': ["Postaw mi", "kawę.", "BatteryHub jest za darmo i niczego tu nie odblokujesz. Idzie to na serwery, czas i, nie oszukujmy się, kawę.", "Karta i PayPal", "Krypto", "Otwórz", "Kopiuj", "Skopiowane. Szacun.", "Wsparcie", "0%. Kliknij, naładuję."],
+  'de': ["Spendier mir", "einen Kaffee.", "BatteryHub ist kostenlos, und hinter dieser Seite ist nichts gesperrt. Das Geld geht in Server, Zeit und, seien wir ehrlich, Kaffee.", "Karte und PayPal", "Krypto", "Öffnen", "Kopieren", "Kopiert. Du bist eine Legende.", "Spenden", "0 %. Klick zum Aufladen."],
+  'es': ["Invítame a", "un café.", "BatteryHub es gratis y aquí no se desbloquea nada. Esto paga servidores, tiempo y, seamos sinceros, café.", "Tarjeta y PayPal", "Cripto", "Abrir", "Copiar", "Copiado. Eres leyenda.", "Donar", "0 %. Clic para recargar."],
+  'fr': ["Offre-moi", "un café.", "BatteryHub est gratuit et rien n'est verrouillé derrière cette page. Ça paie les serveurs, le temps et, soyons honnêtes, le café.", "Carte et PayPal", "Crypto", "Ouvrir", "Copier", "Copié. Quelle légende.", "Faire un don", "0 %. Clique pour recharger."],
+  'it': ["Offrimi", "un caffè.", "BatteryHub è gratis e qui non si sblocca nulla. Serve per server, tempo e, siamo onesti, caffè.", "Carta e PayPal", "Cripto", "Apri", "Copia", "Copiato. Sei una leggenda.", "Dona", "0%. Clicca per ricaricare."],
+  'nl': ["Trakteer me", "op koffie.", "BatteryHub is gratis en achter deze pagina zit niets op slot. Het gaat naar servers, tijd en, eerlijk is eerlijk, koffie.", "Kaart en PayPal", "Crypto", "Openen", "Kopiëren", "Gekopieerd. Je bent een held.", "Doneren", "0%. Klik om op te laden."],
+  'sv': ["Bjud mig", "på kaffe.", "BatteryHub är gratis och inget är låst bakom den här sidan. Det går till servrar, tid och, ärligt talat, kaffe.", "Kort och PayPal", "Krypto", "Öppna", "Kopiera", "Kopierat. Du är en legend.", "Donera", "0 %. Klicka för att ladda."],
+  'pt-BR': ["Me pague", "um café.", "O BatteryHub é grátis e nada fica bloqueado atrás desta página. Isto paga servidores, tempo e, sejamos honestos, café.", "Cartão e PayPal", "Cripto", "Abrir", "Copiar", "Copiado. Você é uma lenda.", "Doar", "0%. Clique para recarregar."],
+  'ro': ["Fă-mi cinste", "cu o cafea.", "BatteryHub e gratuit și nimic nu e blocat în spatele acestei pagini. Banii merg pe servere, timp și, să fim sinceri, cafea.", "Card și PayPal", "Cripto", "Deschide", "Copiază", "Copiat. Ești o legendă.", "Donează", "0%. Clic pentru încărcare."],
+  'cs': ["Kup mi", "kávu.", "BatteryHub je zdarma a za touhle stránkou není nic zamčené. Jde to na servery, čas a, buďme upřímní, na kávu.", "Karta a PayPal", "Krypto", "Otevřít", "Kopírovat", "Zkopírováno. Jsi legenda.", "Podpořit", "0 %. Klikni a nabiju."],
+  'hu': ["Hívj meg", "egy kávéra.", "A BatteryHub ingyenes, és ezen az oldalon semmi sincs elzárva. Szerverekre, időre és, valljuk be, kávéra megy.", "Kártya és PayPal", "Kripto", "Megnyitás", "Másolás", "Kimásolva. Legenda vagy.", "Támogatás", "0%. Kattints a töltéshez."],
+  'id': ["Traktir aku", "kopi.", "BatteryHub gratis dan tak ada yang dikunci di balik halaman ini. Uangnya untuk server, waktu, dan, jujur saja, kopi.", "Kartu dan PayPal", "Kripto", "Buka", "Salin", "Tersalin. Kamu legenda.", "Donasi", "0%. Klik untuk mengisi."],
+  'tr': ["Bana bir", "kahve ısmarla.", "BatteryHub ücretsiz ve bu sayfanın arkasında kilitli hiçbir şey yok. Sunuculara, zamana ve dürüst olalım, kahveye gidiyor.", "Kart ve PayPal", "Kripto", "Aç", "Kopyala", "Kopyalandı. Efsanesin.", "Bağış", "%0. Şarj için tıkla."],
+  'vi': ["Mời mình", "ly cà phê.", "BatteryHub miễn phí và trang này không khóa thứ gì cả. Tiền dành cho máy chủ, thời gian và, thật lòng mà nói, cà phê.", "Thẻ và PayPal", "Tiền mã hóa", "Mở", "Sao chép", "Đã sao chép. Bạn đỉnh lắm.", "Ủng hộ", "0%. Nhấp để sạc."],
+  'ru': ["Угости меня", "кофе.", "BatteryHub бесплатный, и за этой страницей ничего не заперто. Деньги идут на серверы, время и, будем честны, кофе.", "Карта и PayPal", "Крипта", "Открыть", "Копировать", "Скопировано. Ты легенда.", "Поддержать", "0%. Нажми, заряжу."],
+  'uk': ["Пригости мене", "кавою.", "BatteryHub безкоштовний, і за цією сторінкою нічого не замкнено. Гроші йдуть на сервери, час і, будьмо чесні, каву.", "Картка і PayPal", "Крипта", "Відкрити", "Копіювати", "Скопійовано. Ти легенда.", "Підтримати", "0%. Натисни, заряджу."],
+  'ja': ["コーヒーを", "一杯。", "BatteryHubは無料で、このページの先に隠された機能はありません。サーバー代と時間、そして正直に言えばコーヒー代になります。", "カードとPayPal", "暗号資産", "開く", "コピー", "コピーしました。最高です。", "寄付", "0%。クリックで充電。"],
+  'ko': ["커피 한 잔", "사 주세요.", "BatteryHub는 무료이고 이 페이지 뒤에 잠긴 기능은 없습니다. 서버와 시간, 그리고 솔직히 커피에 쓰입니다.", "카드와 PayPal", "암호화폐", "열기", "복사", "복사했어요. 최고예요.", "후원", "0%. 클릭하면 충전됩니다."],
+  'zh-CN': ["请我喝杯", "咖啡。", "BatteryHub 是免费的，这个页面背后没有锁住任何功能。钱会用在服务器、时间，还有，说实话，咖啡上。", "银行卡和 PayPal", "加密货币", "打开", "复制", "已复制。你太棒了。", "捐助", "0%。点击充电。"],
+  'zh-TW': ["請我喝杯", "咖啡。", "BatteryHub 是免費的，這個頁面背後沒有鎖住任何功能。錢會用在伺服器、時間，還有，老實說，咖啡上。", "信用卡和 PayPal", "加密貨幣", "開啟", "複製", "已複製。你太棒了。", "贊助", "0%。點擊充電。"],
+  'th': ["เลี้ยงกาแฟ", "เราสักแก้ว", "BatteryHub ใช้ฟรี และไม่มีอะไรถูกล็อกไว้หลังหน้านี้ เงินจะใช้กับเซิร์ฟเวอร์ เวลา และพูดกันตรงๆ ก็คือกาแฟ", "บัตรและ PayPal", "คริปโต", "เปิด", "คัดลอก", "คัดลอกแล้ว คุณสุดยอดมาก", "สนับสนุน", "0% คลิกเพื่อชาร์จ"],
+  'bn': ["আমাকে এক কাপ", "কফি খাওয়ান।", "BatteryHub বিনামূল্যে, আর এই পাতার পেছনে কিছুই আটকানো নেই। টাকা যায় সার্ভার, সময় আর, সত্যি বলতে, কফিতে।", "কার্ড ও PayPal", "ক্রিপ্টো", "খুলুন", "কপি", "কপি হয়েছে। আপনি অসাধারণ।", "অনুদান", "0%। চার্জ করতে ক্লিক করুন।"],
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -314,7 +328,7 @@ const mug = (x, y) => Math.min(box(x + .2, y + .3, .62, .56, .22), Math.max(box(
 
 // ---- language ----
 function lang() {
-  T = Object.fromEntries(KEYS.map((k, i) => [k, TEXTS[LANG][i]])); root.lang = LANG; document.title = T.title + ': ferloom';
+  T = Object.fromEntries(KEYS.map((k, i) => [k, TEXTS[LANG][i]])); root.lang = LANG; level(); document.title = T.title + ': ferloom';
   $('h1').innerHTML = [T.h1a, T.h1b].map(s => `<b><i>${/^(bn|th)/.test(LANG) ? s : [...s].map(c => `<s>${c}</s>`).join('')}</i></b>`).join(''); $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t]);
   $$('.langs button').forEach(b => { const on = b.dataset.lang === LANG; on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); if (on) $('#lang .flag').style.cssText = b.firstChild.style.cssText; });
   fit();
@@ -329,6 +343,40 @@ if (!calm) addEventListener('pointermove', e => { if (e.pointerType !== 'mouse')
   all.forEach((s, i) => { const x = at[i][0] - e.clientX, y = at[i][1] - e.clientY, d = Math.hypot(x, y) || 1, f = Math.max(0, 1 - d / 170) ** 2 * 46; s.style.translate = f ? `${x / d * f}px ${y / d * f}px` : ''; s.style.rotate = f ? x / d * f * .5 + 'deg' : ''; }); }, {passive: true});
 root.addEventListener('pointerleave', () => $$('h1 s').forEach(s => s.style.translate = s.style.rotate = ''));
 addEventListener('resize', fit); document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit);
+// ---- scroll battery ----
+const cell = $('#cell');
+function level() {
+  const p = clamp(scrollY / (root.scrollHeight - innerHeight || 1), 0, 1), left = Math.round(100 - p * 100);
+  cell.style.display = root.scrollHeight > innerHeight ? '' : 'none'; // nothing to scroll
+  cell.style.setProperty('--p', p); cell.dataset.l = left > 45 ? 'ok' : left > 12 ? 'mid' : 'low';
+  cell.lastChild.textContent = left > 2 || !T ? left + '%' : T.recharge;
+}
+addEventListener('scroll', level, {passive: true}); new ResizeObserver(level).observe(document.body);
+const pull = e => { const b = cell.getBoundingClientRect(); scrollTo({top: clamp((e.clientY - b.top) / b.height, 0, 1) * (root.scrollHeight - innerHeight), behavior: 'instant'}); };
+cell.addEventListener('pointerdown', e => {
+  if (T && cell.lastChild.textContent === T.recharge) return flood('#6ccb5f', () => {
+    scrollTo({top: 0, behavior: 'instant'});
+  }, true);
+  cell.setPointerCapture(e.pointerId); pull(e); cell.onpointermove = pull;
+});
+for (const k of ['pointerup', 'pointercancel']) cell.addEventListener(k, () => cell.onpointermove = null);
+
+// ---- a wave that washes over the page while it jumps somewhere else ----
+const juice = $('#juice'), ease = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+function flood(color, jump, charging) {
+  if (calm) return jump();
+  if (!juice.hasAttribute('hidden')) return;
+  const [wave, label] = juice.children, t0 = performance.now(), hold = charging ? 520 : 60; let jumped = false;
+  wave.style.fill = color; juice.removeAttribute('hidden');
+  requestAnimationFrame(function step(now) {
+    const e = now - t0, W = innerWidth, H = innerHeight, a = clamp(e / 650, 0, 1), b = clamp((e - 650 - hold) / 700, 0, 1);
+    const edge = (x, k) => H * (1 - ease(x)) + Math.sin(x * Math.PI) * H * .07 * (Math.sin(k * 7 + e / 130) + .5 * Math.sin(k * 13 - e / 90)), line = x => Array.from({length: 49}, (_, i) => (i * W / 48).toFixed(0) + ' ' + edge(x, i / 48).toFixed(1));
+    wave.setAttribute('d', 'M' + line(a).join('L') + 'L' + (b ? line(b).reverse().join('L') : `${W} ${H}L0 ${H}`) + 'Z');
+    label.textContent = charging ? Math.round(ease(clamp(e / (650 + hold), 0, 1)) * 100) + '%' : ''; label.style.opacity = clamp(a * 3 - 1.4, 0, 1) * (1 - clamp(b * 4, 0, 1));
+    if (a === 1 && !jumped) { jumped = true; jump(); }
+    if (b < 1) requestAnimationFrame(step); else juice.setAttribute('hidden', '');
+  });
+}
 lang();
 </script>
 </body>
