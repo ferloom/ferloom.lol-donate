@@ -1,5 +1,8 @@
 # ferloom.lol/donate
 
-The page at [ferloom.lol/donate](https://ferloom.lol/donate/). One HTML file, no build step, no libraries.
+The source of [ferloom.lol/donate](https://ferloom.lol/donate/). No libraries.
 
-The ways to pay are in `WAYS`, the texts in 23 languages in `TEXTS`. The flags come from `/batteryhub/img/flags.webp`, see [ferloom.lol-batteryhub](https://github.com/ferloom/ferloom.lol-batteryhub).
+- `index.html`: the page. The ways to pay are in `WAYS`.
+- `*.txt`: the texts in 23 languages, one per line in the order of `KEYS` in the page.
+
+`ferloom.py` in [ferloom.lol-home](https://github.com/ferloom/ferloom.lol-home) puts the texts into the page.
